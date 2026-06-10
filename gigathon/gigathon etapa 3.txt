@@ -1,0 +1,115 @@
+import random
+
+print("juego del robot")
+
+nombre = input("nombre del robot: ")
+
+x = int(input("posicion inicial x: "))
+y = int(input("posicion inicial y: "))
+
+vida = int(input("vida inicial: "))
+
+objetivo_x = 5
+objetivo_y = 5
+
+pasos = 0
+max_pasos = 20
+
+print("el objetivo es llegar a la base")
+print("la base esta en:", objetivo_x, objetivo_y)
+print("limites del mundo: -10 a 10")
+
+while vida > 0 and pasos < max_pasos:
+
+    print("-------------------")
+    print("paso:", pasos + 1)
+
+    x_antes = x
+    y_antes = y
+    vida_antes = vida
+
+    mover = input("donde ir? n s e o: ")
+
+    if mover == "n":
+        y = y + 1
+
+    elif mover == "s":
+        y = y - 1
+
+    elif mover == "e":
+        x = x + 1
+
+    elif mover == "o":
+        x = x - 1
+
+    else:
+        print("direccion incorrecta")
+
+    if x > 10:
+        x = 10
+
+    if x < -10:
+        x = -10
+
+    if y > 10:
+        y = 10
+
+    if y < -10:
+        y = -10
+
+    evento = random.randint(1,4)
+
+    if evento == 1:
+        print("tormenta")
+        vida = vida - 10
+        print("pierdes energia")
+
+    elif evento == 2:
+        print("encuentras bateria")
+        vida = vida + 5
+        print("ganas energia")
+
+    elif evento == 3:
+        print("agujero peligroso")
+        vida = vida - 5
+        print("te haces daño")
+
+    elif evento == 4:
+        print("zona tranquila")
+        print("no pasa nada")
+
+    pasos = pasos + 1
+
+    print("posicion antes:", x_antes, y_antes)
+    print("posicion ahora:", x, y)
+
+    print("vida antes:", vida_antes)
+    print("vida ahora:", vida)
+
+    if x == objetivo_x and y == objetivo_y:
+        print("has llegado a la base")
+        break
+
+if vida <= 0:
+    resultado = "el robot se quedo sin energia"
+
+elif pasos >= max_pasos:
+    resultado = "demasiados pasos"
+
+else:
+    resultado = "mision completada"
+
+print("-------------------")
+print("RESUMEN FINAL")
+print("robot:", nombre)
+print("posicion final:", x, y)
+print("vida final:", vida)
+print("pasos realizados:", pasos)
+print("resultado:", resultado)
+
+volver = input("quieres jugar otra vez? si/no: ")
+
+if volver == "si":
+    print("reinicia el programa")
+else:
+    print("fin")
